@@ -6,7 +6,7 @@
   "scripts": {
     "seo": "node scripts/generate-seo-files.mjs",
     "dev": "npm run seo && astro dev",
-    "build": "npm run seo && astro build",
+    "build": "npm run seo && astro build && node scripts/publish-site.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

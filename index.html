@@ -6,6 +6,8 @@
   <script>
     (function(){
       var REDIRECT_ENABLED = true; // true = редирект на sidorkin.space, false = отключён // true = редирект на sidorkin.space, false = отключён
+      var path = (location.pathname || "");
+      if (path === "/treem" || path.indexOf("/treem/") === 0) return;
       if (REDIRECT_ENABLED) {
         var u = 'https://sidorkin.space';
         try {
