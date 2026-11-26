@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Tabbar from "../components/Tabbar.astro";
+import SiteOverlays from "../components/SiteOverlays.astro";
+import { withBase } from "../lib/paths";
+---
+<BaseLayout
+  title="Страница не найдена — Дерево метрик"
+  description="Запрошенная страница не найдена. Перейдите к дереву метрик или в песочницу."
+  path="/404/"
+  bodyClass="is-notfound"
+  kind="home"
+  part="home"
+>
+  <Tabbar active="" />
+  <SiteOverlays />
+  <main class="notFound" aria-labelledby="notFoundTitle">
+    <p class="notFoundCode" aria-hidden="true">404</p>
+    <h1 class="notFoundTitle" id="notFoundTitle">Страница не найдена</h1>
+    <p class="notFoundDesc">Такой страницы нет или ссылка устарела. Можно вернуться к метрикам или заглянуть в песочницу.</p>
+    <div class="notFoundActions">
+      <a href={withBase("/")} class="notFoundBtn notFoundBtnPrimary">Изучать метрики</a>
+      <a href={withBase("/sandbox/")} class="notFoundBtn">Играть в песочнице</a>
+    </div>
+  </main>
+</BaseLayout>

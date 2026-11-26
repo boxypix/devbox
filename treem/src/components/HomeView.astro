@@ -1,0 +1,50 @@
+---
+import { PARTS, SITE } from "../lib/parts";
+import { withBase, asset } from "../lib/paths";
+import AuthorBlock from "./AuthorBlock.astro";
+
+const formUrl =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdyiKgXUVWH0LsK-QLraWpql0xE8fP4UrMbvnwq3EScBVDbPw/viewform?fbzx=8599497846464062427";
+---
+<div class="homeView is-visible" id="homeView">
+  <h2 class="h2 homeMainTitle">Начнем исследовать метрики</h2>
+  <p class="homeDesc">Гайд по метрикам и системному анализу. Выберите раздел, чтобы исследовать дерево метрик для разных задач.</p>
+  <div class="homeTiles">
+    {PARTS.filter((p) => p.key !== "games").map((p) => (
+      <div class="homeTile" data-href={withBase(`/${p.key}/`)}>
+        <img src={asset(p.homeImg)} alt="" class="homeTileImg" />
+        <div class="homeTileBody">
+          <h2 class="homeTileTitle">{p.name}</h2>
+          <p class="homeTileDesc">{p.homeDesc}</p>
+        </div>
+        <div class="homeTileFooter">
+          <a href={withBase(`/${p.key}/`)} class="homeTileBtn">Исследовать</a>
+        </div>
+      </div>
+    ))}
+    <div class="homeTile" data-href={withBase("/sandbox/")}>
+      <img src={asset("main/main_10.png")} alt="" class="homeTileImg" />
+      <div class="homeTileBody">
+        <h2 class="homeTileTitle">Песочница</h2>
+        <p class="homeTileDesc">Экспериментальная область для прототипов, идей и будущих обновлений проекта.</p>
+      </div>
+      <div class="homeTileFooter">
+        <a href={withBase("/sandbox/")} class="homeTileBtn">Исследовать</a>
+      </div>
+    </div>
+    <div class="homeTile" data-href={formUrl}>
+      <img src={asset("main/main_5.png")} alt="" class="homeTileImg" />
+      <div class="homeTileBody">
+        <h2 class="homeTileTitle">Как улучшить?</h2>
+        <p class="homeTileDesc">Расскажите анонимно о своем опыте, что хотите в следующих версиях. Это займет около 5 минут.</p>
+      </div>
+      <div class="homeTileFooter">
+        <a href={formUrl} target="_blank" rel="noopener noreferrer" class="homeTileBtn">Начать</a>
+      </div>
+    </div>
+  </div>
+  <AuthorBlock />
+  <div class="homeFooter">
+    Vladimir Sidorkin © — UI, page engine code, and visuals. Fonts: Tilda Sans © Paratype. Content: publicly available sources (open data). 2026.
+  </div>
+</div>

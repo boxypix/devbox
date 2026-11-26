@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Tabbar from "../../components/Tabbar.astro";
+import SiteOverlays from "../../components/SiteOverlays.astro";
+import TreeShell from "../../components/TreeShell.astro";
+import { PART_BY_KEY, type PartKey } from "../../lib/parts";
+import {
+  allMetricRoutes,
+  pageDescriptionForMetric,
+  pageTitleForMetric,
+} from "../../lib/tree";
+
+export function getStaticPaths() {
+  return allMetricRoutes().map(({ part, slug }) => ({
+    params: { part, slug },
+  }));
+}
+
+const partKey = Astro.params.part as PartKey;
+const slug = Astro.params.slug as string;
+const meta = PART_BY_KEY[partKey];
+const route = allMetricRoutes().find((r) => r.part === partKey && r.slug === slug);
+if (!meta || !route) {
+  throw new Error(`Unknown metric: ${partKey}/${slug}`);
+}
+const node = route.node;
+const title = pageTitleForMetric(meta.name, node);
+const description = pageDescriptionForMetric(node);
+---
+<BaseLayout
+  title={title}
+  description={description}
+  path={`/${partKey}/${slug}/`}
+  kind="tree"
+  part={partKey}
+  metric={slug}
+>
+  <Tabbar active={partKey} />
+  <SiteOverlays />
+  <TreeShell seoNode={node} partName={meta.name} />
+</BaseLayout>

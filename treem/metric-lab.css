@@ -1,0 +1,68 @@
+#metricLab{width:100%;min-width:0;margin:0;padding:clamp(16px,4vw,44px);box-sizing:border-box;background:var(--panel);color:var(--text);font-family:var(--sans);border:1px solid var(--line);border-radius:var(--r);color-scheme:dark}
+#metricLab:not([hidden])~*{display:none}
+#metricLab label{display:inline-grid;gap:6px;margin:6px 12px 8px 0;max-width:100%;color:var(--accent2)}
+#metricLab :is(input,button,select){font:inherit;color:var(--text);background:var(--input-bg);padding:12px;border:1px solid var(--line-hover);border-radius:12px;max-width:100%;box-sizing:border-box}
+#metricLab input[type=number]{font-size:clamp(24px,4vw,42px);width:6em;font-weight:600}
+#metricLab input[type=search]{width:min(100%,34em);font-size:20px}
+#metricLab button{cursor:pointer}#metricLab button:hover{border-color:var(--accent2)}
+#metricLab h2{font-size:clamp(27px,4vw,46px);line-height:1.08;margin:22px 0}
+#metricLab output{display:block;font-size:clamp(28px,5vw,52px);font-weight:bold;margin:18px 0}
+#metricLab>label{display:flex;border-bottom:1px solid var(--line);padding-bottom:18px}
+#metricLab .labIdentity{display:flex;align-items:center;gap:12px;text-align:left;overflow-wrap:anywhere}
+#metricLab .labMatches{max-height:290px;overflow:auto}#metricLab .labMatches button{width:100%;margin-bottom:3px}#metricLab small{margin-left:auto}
+#metricLab .labAnswers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+#metricLab .labAnswers button{min-height:96px;font-size:clamp(22px,3vw,32px);font-weight:600}
+#metricLab .labFunnel{margin:20px 0;padding:16px;background:var(--panel2);border-radius:var(--r);text-align:center}
+#metricLab .labFunnel div{height:38px;background:linear-gradient(100deg,#62dfae,#82aaf9)}
+#metricLab .labFunnel figcaption{margin:4px 0 10px}
+#metricLab progress{display:block;width:100%;accent-color:#62dfae}
+#metricLab :is(input:not([type=range]),select){height:40px;padding:7px 11px;font:500 16px/1.25 var(--sans);border-radius:10px}
+#metricLab input[type=number]{width:9em}
+#metricLab fieldset{border:1px solid var(--line-hover);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--accent2)}
+#metricLab fieldset input[type=number]{width:6em;height:32px;font-size:14px}
+#metricLab .labPicker{position:relative}
+#metricLab .labMatches{position:absolute;top:100%;left:0;width:min(100%,38rem);z-index:10;background:var(--panel);padding:8px;box-sizing:border-box;border:1px solid var(--line-hover);border-radius:12px;box-shadow:0 12px 32px #0009}
+#metricLab .labStage{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;align-items:stretch;margin:8px 0}
+#metricLab .labStage>div{position:relative;background:var(--panel2);padding:12px;border-radius:12px}
+#metricLab .labStage>div:before{content:'';position:absolute;left:-10px;top:50%;border:5px solid transparent;border-right-color:var(--panel2)}
+#metricLab .labStage label{min-width:0;width:min(100%,12em)}
+#metricLab .labStage progress{display:none}
+#metricLab .labStage strong{display:block}
+#metricLab .labFunnel{position:relative;margin:0;padding:0;display:grid;align-items:stretch}
+#metricLab .labFunnel div{height:100%}
+#metricLab .labFunnel figcaption{position:absolute;align-self:center;justify-self:center;background:#111d;padding:4px 8px;border-radius:8px}
+#metricLab .labQuiz{position:relative;border-radius:16px;padding:clamp(12px,3vw,26px);overflow:hidden}
+#metricLab .labPicture{display:block;width:min(220px,100%);height:auto;aspect-ratio:1;object-fit:cover;margin:16px auto;border-radius:12px}
+#metricLab .labAnswers{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#metricLab .labAnswers button{min-height:62px;font-size:clamp(15px,2vw,21px);gap:7px}
+#metricLab .labAnswers img{width:24px;height:24px}
+#metricLab .labFeedback{position:absolute;inset:3px;display:grid;place-items:center;padding:10px;background:#080808b8;backdrop-filter:blur(4px);overflow:auto;animation:labAppear .2s}
+#metricLab .labFeedback>div{background:var(--panel2);border-radius:16px;padding:20px;max-width:480px}
+#metricLab .labFeedback button{background:white;color:black;font-weight:700}
+@keyframes labAppear{from{opacity:0}to{opacity:1}}
+
+#metricLab .labEquation{display:flex;align-items:stretch;gap:10px;overflow-x:auto;padding:4px 0 12px;margin-bottom:12px}
+#metricLab .labEquation>div{display:grid;align-content:center;gap:6px;flex:1 0 10rem;padding:16px;background:var(--panel2);border:1px solid var(--line-hover);border-radius:var(--r);box-sizing:border-box;overflow-wrap:anywhere}
+#metricLab .labEquation>div:has(>strong){flex:0 0 auto}
+#metricLab .labEquation>b{align-self:center;white-space:nowrap;color:var(--accent2);font-size:24px}
+#metricLab .labEquation label{margin:0}
+#metricLab .labEquation input{width:100%}
+#metricLab .labEquation strong,#metricLab .labEquation output{margin:0;font-size:clamp(18px,2vw,28px)}
+#metricLab .labEquation small{margin:0;color:var(--accent2)}
+@media(max-width:680px){#metricLab .labEquation{gap:6px}#metricLab .labEquation>div{flex-basis:8rem;padding:12px}}
+
+#metricLab{padding:0;border:0;background:transparent}
+#metricLab .labHeader,#metricLab .labWorkspace{box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+#metricLab .labWorkspace{margin-top:12px}
+#metricLab .labModes{display:inline-flex;max-width:100%;overflow-x:auto;background:var(--input-bg);border:1px solid var(--line-hover);border-radius:var(--r)}
+#metricLab .labModes button{flex:0 0 auto;white-space:nowrap;border:0;border-radius:0;background:transparent;color:var(--accent2);padding:8px 14px;font-size:13px;font-weight:600}
+#metricLab .labModes button[aria-pressed=true]{background:var(--line-hover);color:var(--text)}
+#metricLab .labModes button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#metricLab .labHeader h1{font-size:28px;line-height:1.15;font-weight:900;letter-spacing:.2px;margin:24px 0 6px}
+#metricLab .labHeader p{margin:0;color:var(--accent2);font-size:15px;line-height:1.5}
+@media(max-width:600px){#metricLab .labModes{display:grid;grid-template-columns:repeat(3,1fr)}#metricLab .labModes button{white-space:normal;padding:8px 6px}}
+
+#metricLab .labQuiz{width:100%;max-width:900px;box-sizing:border-box;margin-inline:auto;text-align:center}
+#metricLab .labQuiz .labIdentity{justify-content:center}
+#metricLab .labQuiz>button,#metricLab .labFeedback button{display:block;width:100%;min-height:52px;background:var(--accent);color:var(--bg);font-size:18px;font-weight:700;margin-top:18px}
+#metricLab .labFeedback>div{box-sizing:border-box;width:min(100%,480px)}

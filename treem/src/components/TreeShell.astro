@@ -1,0 +1,103 @@
+---
+import { asset } from "../lib/paths";
+import type { MetricNode } from "../lib/parts";
+
+interface Props {
+  seoNode?: MetricNode | null;
+  partName?: string;
+}
+const { seoNode = null, partName = "" } = Astro.props;
+---
+<button type="button" class="treeMobBtn" id="treeMobBtn" aria-label="Открыть меню метрик">
+  <img src={asset("mob1.svg")} alt="" width="56" height="56" />
+</button>
+
+<button type="button" class="treeGiftBtn" id="treeGiftBtn" aria-label="Подарочный пак">
+  <img src={asset("gift_mob.svg")} alt="" width="56" height="56" />
+</button>
+
+<header class="treeHead">
+  <img class="treeHeadLogo" id="treeHeadLogo" src={asset("logo.png")} width="26" height="26" alt="" role="button" aria-label="Открыть дерево метрик" />
+  <div>
+    <h1 class="treeHeadTitle">Дерево метрик</h1>
+    <div class="treeHeadSub">Проектируйте с вниманием к цифрам</div>
+  </div>
+  <a href="https://www.linkedin.com/in/vladimir-sidorkin/" target="_blank" rel="noopener noreferrer" class="treeHeadLi" aria-label="LinkedIn">
+    <img src={asset("ico_li.png")} alt="" width="30" height="30" />
+  </a>
+</header>
+
+<main class="layout">
+  <section class="card">
+    <div class="treeWrap">
+      <div class="treeHeadInCard">
+        <img class="treeHeadLogo" id="treeHeadInCardLogo" src={asset("logo.png")} width="26" height="26" alt="" role="button" aria-label="Главная метрика" />
+        <div>
+          <h1 class="treeHeadTitle">Дерево метрик</h1>
+          <div class="treeHeadSub">Проектируйте с вниманием к цифрам</div>
+        </div>
+      </div>
+      <div class="treePopupHeader">
+        <span class="treePopupHeaderTitle">Библиотека метрик</span>
+        <button type="button" class="treePopupClose" id="treePopupClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="treeSearchRow">
+        <input id="q" type="search" placeholder="Найти по названию или тегам…" autocomplete="off" />
+        <button class="btn" id="expandAll" title="Развернуть всё"><img src={asset("ico_expand.svg")} alt="Развернуть" width="12" height="12" /></button>
+        <button class="btn" id="collapseAll" title="Свернуть всё"><img src={asset("ico_collapse.svg")} alt="Свернуть" width="12" height="12" /></button>
+      </div>
+      <div class="treeScroll" id="tree"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div id="detail" class:list={["detailWrap", { detailIsRoot: !seoNode || seoNode.id === "root" }]}>
+      {seoNode ? (
+        <article class="seoMetric" data-seo-metric={seoNode.id}>
+          <h1 class="h2">{seoNode.name}</h1>
+          {seoNode.short && <p class="p muted">{seoNode.short}</p>}
+          {seoNode.why && (
+            <div class="box">
+              <h2>Важность</h2>
+              <p class="p" style="margin:0">{seoNode.why}</p>
+            </div>
+          )}
+          {seoNode.formula && (
+            <div class="box">
+              <h2>Формула</h2>
+              <div class="p" style="margin:0;font-family:var(--mono)">{seoNode.formula}</div>
+            </div>
+          )}
+          {(seoNode.howImprove?.length ?? 0) > 0 && (
+            <div class="box">
+              <h2>Как улучшать</h2>
+              <ul>
+                {seoNode.howImprove!.map((x) => <li>{x}</li>)}
+              </ul>
+            </div>
+          )}
+          {(seoNode.pitfalls?.length ?? 0) > 0 && (
+            <div class="box">
+              <h2>Ловушки</h2>
+              <ul>
+                {seoNode.pitfalls!.map((x) => <li>{x}</li>)}
+              </ul>
+            </div>
+          )}
+          {(seoNode.related?.length ?? 0) > 0 && (
+            <div class="box">
+              <h2>Связанные метрики</h2>
+              <p>{seoNode.related!.join(", ")}</p>
+            </div>
+          )}
+          {(seoNode.tags?.length ?? 0) > 0 && (
+            <div class="footerNote">Теги: {seoNode.tags!.join(", ")}</div>
+          )}
+          {partName && <p class="muted">Раздел: {partName}</p>}
+        </article>
+      ) : (
+        <div class="empty">Выбери метрику слева — справа появится описание, зачем важно и как улучшать.</div>
+      )}
+    </div>
+  </section>
+</main>

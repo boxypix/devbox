@@ -1,0 +1,98 @@
+---
+import { asset } from "../lib/paths";
+---
+<div class="copyToast" id="copyToast" aria-live="polite">Ссылка на метрику скопирована!</div>
+
+<div class="giftOverlay" id="giftOverlay" aria-hidden="true">
+  <div class="giftModal">
+    <div class="giftModalSplash">
+      <picture>
+        <source media="(max-width: 900px)" srcset={asset("gift_pic2.jpg")} />
+        <img src={asset("gift_pic.jpg")} alt="" />
+      </picture>
+    </div>
+    <div class="giftModalContent">
+      <h2 class="giftModalTitle">Спасибо за поддержку Дерева метрик</h2>
+      <p class="giftModalText">Мне приятно видеть, что сервисом пользуются. Поэтому хочу подарить вам специальный набор из моего другого проекта Be My Widget.     Пока это небольшой подарок, но со временем здесь появятся новые возможности, приятные штуки и другие мои проекты.</p>
+      <div class="giftModalActions">
+        <a
+          href="https://bemywidget.com/gift_treem?code=43414e4459424f58&utm_source=metric_tree&utm_medium=referral&utm_campaign=gift_code"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="giftModalBtn giftModalBtnPrimary"
+          id="giftModalClaim"
+        >Забрать подарок</a>
+        <button type="button" class="giftModalBtn" id="giftModalClose">Потом</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="welcomeOverlay" id="welcomeOverlay">
+  <div class="welcomeModal">
+    <div class="welcomeModalSplashTop">
+      <img src={asset("splash1_m.png")} alt="" />
+    </div>
+    <div class="welcomeModalSplash">
+      <img src={asset("splash1.png")} alt="" />
+    </div>
+    <div class="welcomeModalContent">
+      <div class="welcomeModalBody">
+        <h1>Добро пожаловать <br />в дерево метрик</h1>
+        <p class="welcomeBy">by Vladimir Sidorkin © 2026</p>
+        <p class="welcomeDesc">Гайд по продуктовым метрикам. Изучайте зависимости и советы по оптимизации. Бесплатно и без регистрации.</p>
+        <div style="margin-top: 18px; margin-bottom: 12px; padding: 14px 16px; border-radius: 12px; background: #1d1d1d;">
+          <p class="welcomeUpdateTitle">Большое обновление 3.0</p>
+          <p class="welcomeUpdateTitle" style="margin-bottom: 4px;">Новые разделы:</p>
+          <ul class="welcomeUpdateList">
+            <li>Accessibility</li>
+            <li>AI</li>
+            <li>Performance</li>
+            <li>Privacy</li>
+          </ul>
+        </div>
+      </div>
+      <button type="button" class="welcomeBtn" id="welcomeBtn">Исследовать метрики</button>
+    </div>
+  </div>
+</div>
+
+<div class="treePopupBackdrop" id="treePopupBackdrop" aria-hidden="true"></div>
+
+<div class="reportDialogOverlay" id="reportDialogOverlay" aria-hidden="true">
+  <div class="reportDialog">
+    <p class="reportDialogTitle">Нашли ошибку или есть идея?</p>
+    <p class="reportDialogText">Над этим проектом работает один человек. Если вы нашли проблему или у вас идеи как улучшить контент, вы можете сообщить лично автору и получить ответ. </p>
+    <div class="reportDialogActions">
+      <a href="https://t.me/boxypix" target="_blank" rel="noopener noreferrer" class="reportDialogBtn reportDialogBtnPrimary" id="reportDialogWrite">Написать</a>
+      <button type="button" class="reportDialogBtn" id="reportDialogClose">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="reportDialogOverlay" id="reportDialog2Overlay" aria-hidden="true">
+  <div class="reportDialog">
+    <p style="margin: 0 0 12px 0;">
+      <img src={asset("ico_eyealarm.svg")} alt="" width="120" height="120" />
+    </p>
+    <p class="reportDialogTitle">Собираю желания и боли пользователей. <br />Еще берегу ваши глаза:</p>
+    <p class="reportDialogText">Следующий экран в светлом оформлении, приготовься к яркому фону анонимного опросника в Google form.</p>
+    <p style="margin: 0 0 16px 0;">
+      <img src={asset("pic_form.png")} alt="" style="display:block;width:100%;height:auto;border-radius:8px;" />
+    </p>
+    <div class="reportDialogActions">
+      <button type="button" class="reportDialogBtn reportDialogBtnPrimary" id="reportDialog2Continue">Рассказать что хочу (~5 минут)</button>
+      <button type="button" class="reportDialogBtn" id="reportDialog2Close">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="appLightboxOverlay" id="appLightboxOverlay" aria-hidden="true">
+  <div class="appLightbox">
+    <h2 class="appLightboxTitle">Как добавить дерево метрик на домашний экран телефона</h2>
+    <img src={asset("pic_howtoadd.jpg")} alt="Как добавить дерево метрик на домашний экран телефона" class="appLightboxImg" />
+    <div class="appLightboxActions">
+      <button type="button" class="reportDialogBtn" id="appLightboxClose">Закрыть</button>
+    </div>
+  </div>
+</div>

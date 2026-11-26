@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Tabbar from "../../components/Tabbar.astro";
+import SiteOverlays from "../../components/SiteOverlays.astro";
+import SandboxLab from "../../components/SandboxLab.astro";
+import { SANDBOX_PAGES } from "../../lib/parts";
+
+const page = SANDBOX_PAGES[1];
+---
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path="/sandbox/funnel/"
+  bodyClass="is-sandbox is-lab"
+  kind="lab"
+  part="sandbox"
+  labMode={1}
+>
+  <Tabbar active="sandbox" />
+  <SiteOverlays />
+  <SandboxLab />
+</BaseLayout>

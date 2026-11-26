@@ -2282,6 +2282,7 @@
   </main>
 
   <main class="sandboxView" id="sandboxView" aria-label="Песочница">
+    <section id="metricLab" hidden></section>
     <div class="sandboxPanel">
       <div class="sandboxCloudParallax sandboxCloudParallax--back" aria-hidden="true"></div>
       <div class="sandboxCloudParallax sandboxCloudParallax--front" aria-hidden="true"></div>
@@ -2307,6 +2308,8 @@
     </div>
   </main>
 
+  <link rel="stylesheet" href="metric-lab.css">
+  <script defer src="metric-lab.js"></script>
   <script src="t_b2c.js"></script>
   <script src="t_b2b.js"></script>
   <script src="t_qa.js"></script>
@@ -2901,16 +2904,18 @@
       return path.length > 1 ? path[1].id : "root";
     }
     function getBranchColor(node){
-      const branchId = getBranchId(node);
-      const palette = state.part === "b2b"
+      return branchPaletteColor(state.part, getBranchId(node));
+    }
+    function branchPaletteColor(part, branchId){
+      const palette = part === "b2b"
         ? BRANCH_COLORS_B2B
-        : state.part === "a11y"
+        : part === "a11y"
         ? BRANCH_COLORS_A11Y
-        : state.part === "ai"
+        : part === "ai"
         ? BRANCH_COLORS_AI
-        : state.part === "perf"
+        : part === "perf"
         ? BRANCH_COLORS_PERF
-        : state.part === "priv"
+        : part === "priv"
         ? BRANCH_COLORS_PRIV
         : BRANCH_COLORS;
       return palette[branchId] || palette.root;

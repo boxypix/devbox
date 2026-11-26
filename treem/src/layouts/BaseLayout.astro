@@ -1,0 +1,94 @@
+---
+import "../styles/app.css";
+import "../styles/metric-lab.css";
+import { SITE } from "../lib/parts";
+import { asset, canonical } from "../lib/paths";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  bodyClass?: string;
+  kind?: "home" | "tree" | "sandbox" | "lab";
+  part?: string | null;
+  metric?: string | null;
+  labMode?: number | null;
+}
+
+const {
+  title,
+  description,
+  path = "/",
+  bodyClass = "",
+  kind = "home",
+  part = null,
+  metric = null,
+  labMode = null,
+} = Astro.props;
+
+const canon = canonical(path);
+const cover = SITE.cover;
+const base = "/treem/";
+const boot = {
+  base,
+  kind,
+  part,
+  metric,
+  labMode,
+};
+---
+<!doctype html>
+<html lang="ru" data-base={base}>
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NLKEB0Y08V"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag("js", new Date());
+      gtag("config", "G-NLKEB0Y08V");
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <base href={base} />
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canon} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canon} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={cover} />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canon} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={cover} />
+
+    <link rel="icon" type="image/x-icon" href={asset("favicon.ico")} />
+    <link rel="icon" type="image/png" sizes="256x256" href={asset("appicon.png")} />
+    <link rel="apple-touch-icon" href={asset("appicon.png")} />
+
+    <script is:inline src={asset("scripts/legacy-hash-redirect.js")}></script>
+    <script is:inline define:vars={{ boot }}>
+      window.__TREEM_BOOT__ = boot;
+    </script>
+  </head>
+  <body class={bodyClass}>
+    <slot />
+    <script is:inline src={asset("data/t_b2c.js")}></script>
+    <script is:inline src={asset("data/t_b2b.js")}></script>
+    <script is:inline src={asset("data/t_qa.js")}></script>
+    <script is:inline src={asset("data/t_support.js")}></script>
+    <script is:inline src={asset("data/t_a11y.js")}></script>
+    <script is:inline src={asset("data/t_ai.js")}></script>
+    <script is:inline src={asset("data/t_perf.js")}></script>
+    <script is:inline src={asset("data/t_priv.js")}></script>
+    <script is:inline src={asset("data/t_games.js")}></script>
+    <script is:inline src={asset("scripts/tree-app.js")}></script>
+    <script is:inline src={asset("scripts/metric-lab.js")} defer></script>
+    <script is:inline src={asset("ga-hash-tracking.js")}></script>
+  </body>
+</html>

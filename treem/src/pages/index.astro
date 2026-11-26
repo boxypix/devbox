@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Tabbar from "../components/Tabbar.astro";
+import SiteOverlays from "../components/SiteOverlays.astro";
+import HomeView from "../components/HomeView.astro";
+import { SITE } from "../lib/parts";
+---
+<BaseLayout
+  title={SITE.defaultTitle}
+  description={SITE.defaultDescription}
+  path="/"
+  bodyClass="is-home"
+  kind="home"
+  part="home"
+>
+  <Tabbar active="home" />
+  <SiteOverlays />
+  <HomeView />
+</BaseLayout>

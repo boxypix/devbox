@@ -1,0 +1,23 @@
+---
+import { asset } from "../lib/paths";
+import AuthorBlock from "./AuthorBlock.astro";
+---
+<main class="sandboxView" id="sandboxView" aria-label="Песочница">
+  <section id="metricLab" hidden></section>
+  <div class="sandboxPanel">
+    <div class="sandboxCloudParallax sandboxCloudParallax--back" aria-hidden="true"></div>
+    <div class="sandboxCloudParallax sandboxCloudParallax--front" aria-hidden="true"></div>
+    <img class="sandboxBigDeco" src={asset("sb_big.png")} alt="" aria-hidden="true" />
+    <div class="sandboxPanelInner">
+      <h1 class="sandboxTitle"><img class="sandboxTitleIco" src={asset("sb_ico.png")} alt="" />Песочница метрик</h1>
+      <p class="sandboxDesc">Песочница только начинает развиваться. Расскажите, какие инструменты для работы с метриками вам пригодились бы — ваши идеи помогут решить, что появится здесь первым.</p>
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSdhA4hj6818aQfRh4QAf0ASadviGUgAzc_ZsKsOMpQJYNv2YA/viewform?usp=publish-editor"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="sandboxBtn"
+      >Рассказать что хочу (~5 минут)</a>
+    </div>
+  </div>
+  <AuthorBlock />
+</main>

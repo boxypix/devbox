@@ -1,0 +1,52 @@
+---
+import { PARTS } from "../lib/parts";
+import { withBase, asset } from "../lib/paths";
+
+interface Props {
+  active?: string;
+}
+const { active = "home" } = Astro.props;
+---
+<nav class="tabbar" id="tabbar" aria-label="Разделы">
+  <div class="tabbarTabs">
+    <a href={withBase("/")} data-part="home" id="tabHome" class:list={[{ active: active === "home" }]}>Главная</a>
+    {PARTS.map((p) => (
+      <a
+        href={withBase(`/${p.key}/`)}
+        data-part={p.key}
+        class:list={[{ active: active === p.key }]}
+      >
+        {p.name}
+      </a>
+    ))}
+    <a
+      href={withBase("/sandbox/")}
+      data-part="sandbox"
+      class:list={[{ active: active === "sandbox" }]}
+    >
+      Песочница
+    </a>
+  </div>
+  <div class="tabbarRight">
+    <a href="https://www.linkedin.com/in/vladimir-sidorkin/" class="crumbsAuthor" target="_blank" rel="noopener noreferrer">
+      <img src={asset("ico_li.png")} alt="" />Vladimir Sidorkin ©
+    </a>
+    <a href="https://sidorkin.space/" class="crumbsAuthor crumbsAuthor2" target="_blank" rel="noopener noreferrer">
+      <img src={asset("ico_spd.png")} alt="" />Сотрудничество
+    </a>
+    <a href="https://t.me/boxypix" target="_blank" class="crumbsReportBtn" aria-label="Нашел ошибку">
+      <img src={asset("ico_alert.svg")} alt="" width="12" height="12" />
+    </a>
+    <a href="#" class="crumbsAppBtn">Web app</a>
+    <a
+      href="https://docs.google.com/forms/d/e/1FAIpQLSdyiKgXUVWH0LsK-QLraWpql0xE8fP4UrMbvnwq3EScBVDbPw/viewform?fbzx=8599497846464062427"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="crumbsFormBtn"
+    >Как улучшить?</a>
+    <a href="#" class="crumbsGiftBtn">
+      <img class="crumbsGiftBtnIco" src={asset("btn_gift.svg")} alt="" width="16" height="16" />
+      <span class="crumbsGiftBtnText">Подарочный пак</span>
+    </a>
+  </div>
+</nav>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Tabbar from "../../components/Tabbar.astro";
+import SiteOverlays from "../../components/SiteOverlays.astro";
+import SandboxLanding from "../../components/SandboxLanding.astro";
+---
+<BaseLayout
+  title="Песочница метрик — инструменты и эксперименты"
+  description="Экспериментальная песочница: конструктор формул, воронка и квиз «Угадай метрику»."
+  path="/sandbox/"
+  bodyClass="is-sandbox"
+  kind="sandbox"
+  part="sandbox"
+>
+  <Tabbar active="sandbox" />
+  <SiteOverlays />
+  <SandboxLanding />
+</BaseLayout>

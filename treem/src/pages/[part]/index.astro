@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Tabbar from "../../components/Tabbar.astro";
+import SiteOverlays from "../../components/SiteOverlays.astro";
+import TreeShell from "../../components/TreeShell.astro";
+import { PART_BY_KEY, type PartKey } from "../../lib/parts";
+import { pageDescriptionForMetric, pageTitleForMetric } from "../../lib/tree";
+
+export function getStaticPaths() {
+  return Object.keys(PART_BY_KEY).map((part) => ({ params: { part } }));
+}
+
+const partKey = Astro.params.part as PartKey;
+const meta = PART_BY_KEY[partKey];
+if (!meta) {
+  throw new Error(`Unknown part: ${partKey}`);
+}
+const title = meta.title;
+const description = meta.description;
+const root = meta.tree;
+---
+<BaseLayout
+  title={title}
+  description={description}
+  path={`/${partKey}/`}
+  kind="tree"
+  part={partKey}
+  metric={null}
+>
+  <Tabbar active={partKey} />
+  <SiteOverlays />
+  <TreeShell seoNode={root} partName={meta.name} />
+</BaseLayout>

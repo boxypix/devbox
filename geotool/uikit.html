@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Kit · Map Workspace</title>
+  <link rel="stylesheet" href="./ui.css">
+  <script type="module" src="./kit.mjs"></script>
+</head>
+<body class="kit-page">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" data-icon="brand"></span><span class="brand-name">Map Workspace</span></div>
+    <a class="button button-quiet" href="./index.html"><span data-icon="map"></span>Map</a>
+  </header>
+  <main class="kit-content">
+    <h1>UI Kit</h1>
+    <p>Map interface components and states.</p>
+    <div class="kit-grid">
+      <section class="surface kit-card">
+        <h2>Camera</h2>
+        <div class="segmented" role="group" aria-label="Camera mode">
+          <button type="button" data-demo-mode="overview" aria-pressed="true"><span data-icon="map"></span>Overview</button>
+          <button type="button" data-demo-mode="flight" aria-pressed="false"><span data-icon="flight"></span>Flight</button>
+        </div>
+        <div class="hints" id="demo-hints"></div>
+      </section>
+      <section class="surface kit-card">
+        <h2>Map settings</h2>
+        <div class="setting">
+          <span class="setting-icon" data-icon="mountain"></span>
+          <div><h3>3D terrain</h3><p class="secondary">Mapterhorn</p></div>
+          <button type="button" class="switch" role="switch" aria-checked="true" aria-label="3D terrain"></button>
+        </div>
+        <div class="setting">
+          <span class="setting-icon" data-icon="layers"></span>
+          <div><h3>Map style</h3><p class="secondary">OpenFreeMap · Liberty</p></div>
+        </div>
+        <div class="style-actions">
+          <button type="button" class="button" id="demo-upload"><span data-icon="upload"></span>Upload JSON</button>
+          <button type="button" class="icon-button" title="Restore default style" aria-label="Restore default style" disabled><span data-icon="reset"></span></button>
+        </div>
+        <p id="demo-error" class="error-text" role="status" hidden>The file contains invalid JSON.</p>
+      </section>
+      <section class="surface kit-card">
+        <h2>Toolbar</h2>
+        <div class="tool-dock surface" data-tool-dock role="toolbar" aria-label="Map tools"></div>
+      </section>
+      <section class="surface kit-card">
+        <h2>Palette</h2>
+        <div class="swatches">
+          <div class="swatch swatch-chrome">Background</div><div class="swatch swatch-control">Controls</div>
+          <div class="swatch swatch-muted">Labels</div><div class="swatch swatch-accent">Accent</div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
