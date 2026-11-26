@@ -73,4 +73,29 @@ Sitemap: https://sidorkin.dev/treem/sitemap.xml
 
 writeFileSync(join(publicDir, "sitemap.xml"), sitemap, "utf8");
 writeFileSync(join(publicDir, "robots.txt"), robots, "utf8");
-console.log(`SEO: ${uniq.length} urls → public/sitemap.xml + robots.txt`);
+
+// GSC property is the domain root (sidorkin.dev), so the sitemap Google fetches
+// must live at https://sidorkin.dev/sitemap.xml — not only under /treem/.
+const siteRoot = join(root, "..");
+writeFileSync(join(siteRoot, "sitemap.xml"), sitemap, "utf8");
+writeFileSync(
+  join(siteRoot, "robots.txt"),
+  `User-agent: *
+Allow: /
+
+Sitemap: https://sidorkin.dev/sitemap.xml
+`,
+  "utf8"
+);
+writeFileSync(
+  join(siteRoot, "_headers"),
+  `/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+`,
+  "utf8"
+);
+console.log(`SEO: ${uniq.length} urls → public/sitemap.xml and /sitemap.xml (domain root)`);
