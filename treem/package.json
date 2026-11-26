@@ -4,8 +4,9 @@
   "version": "3.0.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "seo": "node scripts/generate-seo-files.mjs",
+    "dev": "npm run seo && astro dev",
+    "build": "npm run seo && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
